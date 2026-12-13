@@ -1,10 +1,11 @@
 using Godot;
 using System;
 
+//public class Enemy inherits from Area2D
 public partial class Enemy : Area2D
 {
-    [Export]
-    public float Speed { get; set; } = 300.0f;
+    [Export]  // Makes the field below editable in the Inspector in Godot
+    public float Speed { get; set; } = 300.0f;  //Initializing value of 300.0f (300 pixels per second)
 
     public override void _Process(double delta)
     {
@@ -13,9 +14,9 @@ public partial class Enemy : Area2D
         Position += forwardDirection * Speed * (float)delta;
     }
 
-    // We will connect this method to VisibleOnScreenNotifier2D's signal next!
+    // Method to be connected to VisibleOnScreenNotifier2D's signal (in Godot engine)
     private void OnScreenExited()
     {
-        QueueFree();
+        QueueFree(); // Removes the Enemy from the scene when it goes off-screen
     }
 }

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8bihu0cxc4fq" path="res://scenes/Player.tscn" id="1_elqb8"]
 [ext_resource type="Script" uid="uid://bptwv3yg003bu" path="res://scripts/Main.cs" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://def7hwk31a31r" path="res://scenes/Enemy.tscn" id="2_0bbpv"]
 
 [sub_resource type="Curve2D" id="Curve2D_rvslj"]
 _data = {
@@ -11,8 +12,10 @@ point_count = 5
 
 [node name="Main" type="Node" unique_id=2050151938]
 script = ExtResource("1_rvslj")
+EnemyScene = ExtResource("2_0bbpv")
 
 [node name="Player" parent="." unique_id=787369356 instance=ExtResource("1_elqb8")]
+Speed = 450.0
 
 [node name="StartPosition" type="Marker2D" parent="." unique_id=1954534972]
 position = Vector2(640, 360)
@@ -22,3 +25,8 @@ wait_time = 0.5
 
 [node name="EnemyPath" type="Path2D" parent="." unique_id=1424162659]
 curve = SubResource("Curve2D_rvslj")
+
+[node name="EnemySpawnLocation" type="PathFollow2D" parent="EnemyPath" unique_id=1062415657]
+position = Vector2(0, 1)
+
+[connection signal="timeout" from="EnemyTimer" to="." method="OnEnemyTimerTimeout"]
