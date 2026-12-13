@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://def7hwk31a31r"]
+
+[ext_resource type="Texture2D" uid="uid://cc3aair0pv0k7" path="res://icon.svg" id="1_3gvst"]
+[ext_resource type="Script" uid="uid://cwxd2o6pe005i" path="res://scripts/Enemy.cs" id="1_55jtl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0wy18"]
+radius = 29.274563
+
+[node name="Enemy" type="Area2D" unique_id=858426502]
+position = Vector2(31, 34)
+script = ExtResource("1_55jtl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=633754560]
+modulate = Color(0.9999178, 0.3489986, 0.35543165, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3gvst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=732796977]
+shape = SubResource("CircleShape2D_0wy18")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1293568758]
+rect = Rect2(-28, -28, 55, 54)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]

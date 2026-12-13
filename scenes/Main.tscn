@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bxar83b2xsexl"]
+
+[ext_resource type="PackedScene" uid="uid://b8bihu0cxc4fq" path="res://scenes/Player.tscn" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://bptwv3yg003bu" path="res://scripts/Main.cs" id="1_rvslj"]
+
+[sub_resource type="Curve2D" id="Curve2D_rvslj"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1281, 1, 0, 0, 0, 0, 1280, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 1)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=2050151938]
+script = ExtResource("1_rvslj")
+
+[node name="Player" parent="." unique_id=787369356 instance=ExtResource("1_elqb8")]
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1954534972]
+position = Vector2(640, 360)
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1836388856]
+wait_time = 0.5
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=1424162659]
+curve = SubResource("Curve2D_rvslj")
